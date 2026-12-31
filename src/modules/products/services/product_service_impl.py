@@ -24,8 +24,8 @@ class ProductServiceImpl(ProductServiceInterface):
             raise ValueError("Producto no encontrado")
         return product_existing
 
-    def get_all(self) -> list[Product]:
-        return self.repository.get_all()
+    def get_all(self, search:str| None=None) -> list[Product]:
+        return self.repository.get_all(search)
 
     def update(self, product_id: int, product_request: UpdateProductRequest) -> Product:
         product_found = self.repository.get_by_id(product_id)

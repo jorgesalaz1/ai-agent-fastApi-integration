@@ -1,4 +1,4 @@
-from fastapi import APIRouter,Depends,status, HTTPException
+from fastapi import APIRouter,Depends,status, HTTPException,Query
 from sqlalchemy.orm import Session
 from src.infrastructure.database import get_db
 from src.modules.products.dto.request.create_product_request import CreateProductRequest
@@ -35,10 +35,10 @@ def get_product_by_id(product_id:int, db:Session= Depends(get_db)):
         raise HTTPException(status_code= status.HTTP_404_NOT_FOUND, detail= str(error))
 
 @router.get("/", response_model=list[ProductResponse])
-def get_all_products(db: Session= Depends(get_db)):
+def get_all_products( search: str | None = Query(default=None), db: Session= Depends(get_db)):
     products_repository = ProductRepository(db)
     products_service = ProductServiceImpl(products_repository)
-    return products_service.get_all()
+    return products_service.get_all(search)
 
 @router.put("/{product_id}", response_model=ProductResponse)
 def update_product(product_id:int, product_request:UpdateProductRequest, db: Session= Depends(get_db)):

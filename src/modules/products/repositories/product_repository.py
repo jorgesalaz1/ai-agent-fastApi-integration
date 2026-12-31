@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy import select, or_
 from src.modules.products.models.product import Product
 from sqlalchemy.exc import IntegrityError
 
@@ -20,8 +20,14 @@ class ProductRepository:
     def get_by_id(self, product_id: int) -> Product | None:
         return self.db.get(Product, product_id)
 
-    def get_all(self) -> list[Product]:
-        return  list(self.db.scalars(select(Product)).all())
+    def get_all(self, search:str | None = None) -> list[Product]:
+        query = select(Product)
+        if search and search.strip():
+            term = f"%{search.strip()}%"
+            query = query.where(or_(Product.name.ilike(term),
+                                    Product.type_product.ilike(term)
+                                    ))
+        return list(self.db.scalars(query).all())
 
     def update(self, product: Product) -> Product :
         try:

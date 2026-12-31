@@ -1,6 +1,28 @@
+
 .env
+.env.*
+!.env.example
+
 .venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
 *.egg-info/
+
 datos_iniciales.sql
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

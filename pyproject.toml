@@ -11,7 +11,8 @@ dependencies = [
     "psycopg2-binary",
     "alembic",
     "pydantic-settings",    
-    "email-validator"  
+    "email-validator"  ,
+    "prometheus-fastapi-instrumentator>=8.1.1"
 ]
 
 [project.optional-dependencies]
